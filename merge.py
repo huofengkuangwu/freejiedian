@@ -57,12 +57,10 @@ def get_country_code(host):
 
   country = "UN"
 
-  # 1. 主接口：ip-api.com (注意保留 /json/ 路径)
+  # 1. 主接口：使用 + 号拼接路径，确保斜杠完整
+  url1 = "http://ip-api.com" + target_ip + "?fields=status,countryCode"
   try:
-    resp = requests.get(
-        f"http://ip-api.com{target_ip}?fields=status,countryCode",
-        timeout=8,
-    )
+    resp = requests.get(url1, timeout=8)
     data = resp.json()
     if data.get("status") == "success" and data.get("countryCode"):
       country = data["countryCode"]
@@ -70,10 +68,11 @@ def get_country_code(host):
   except Exception as e:
     print(f"主接口查询失败 ({target_ip}): {e}")
 
-  # 2. 备用接口：ipinfo.io (如果主接口失败则自动切换)
+  # 2. 备用接口：ipinfo.io
   if country == "UN":
+    url2 = "https://ipinfo.io" + target_ip + "/json"
     try:
-      resp = requests.get(f"https://ipinfo.io{target_ip}/json", timeout=8)
+      resp = requests.get(url2, timeout=8)
       data = resp.json()
       if data.get("country"):
         country = data["country"]
@@ -83,8 +82,6 @@ def get_country_code(host):
   ip_country_cache[clean_host] = country
   ip_country_cache[target_ip] = country
   return country
-
-
 
 def fetch_content(url):
   try:
