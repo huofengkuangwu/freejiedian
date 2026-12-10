@@ -1,0 +1,39 @@
+name: Auto Merge Subscription
+
+on:
+  schedule:
+    # 每 6 小时自动运行一次 (UTC 时间)
+    - cron: '0 */6 * * *'
+  workflow_dispatch: # 允许在网页端手动点击运行
+
+permissions:
+  contents: write # 赋予写入仓库的权限
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 检出仓库代码
+        uses: actions/checkout@v4
+
+      - name: 设置 Python 环境
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: 安装依赖库
+        run: |
+          pip install requests pyyaml
+
+      - name: 运行合并脚本
+        run: |
+          python merge.py
+
+      - name: 提交并推送更新后的订阅文件
+        run: |
+          git config --local user.email "github-actions[bot]@https://github.com"
+          git config --local user.name "github-actions[bot]"
+          git add sub.yaml
+          git diff --quiet && git diff --staged --quiet || git commit -m "chore: update sub.yaml"
+          git push
