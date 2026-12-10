@@ -57,8 +57,11 @@ def get_country_code(host):
 
   country = "UN"
 
-  # 1. 主接口：使用 + 号拼接路径，确保斜杠完整
-  url1 = "http://ip-api.com" + target_ip + "?fields=status,countryCode"
+  # 1. 主接口：使用 "/".join 自动用斜杠连接路径
+  url1 = (
+      "/".join(["http:", "", "ip-api.com", "json", target_ip])
+      + "?fields=status,countryCode"
+  )
   try:
     resp = requests.get(url1, timeout=8)
     data = resp.json()
@@ -70,7 +73,7 @@ def get_country_code(host):
 
   # 2. 备用接口：ipinfo.io
   if country == "UN":
-    url2 = "https://ipinfo.io" + target_ip + "/json"
+    url2 = "/".join(["https:", "", "ipinfo.io", target_ip, "json"])
     try:
       resp = requests.get(url2, timeout=8)
       data = resp.json()
@@ -82,6 +85,7 @@ def get_country_code(host):
   ip_country_cache[clean_host] = country
   ip_country_cache[target_ip] = country
   return country
+
 
 def fetch_content(url):
   try:
