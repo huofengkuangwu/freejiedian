@@ -1,0 +1,214 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+dns:
+  enable: true
+  nameserver:
+  - 119.29.29.29
+  - 223.5.5.5
+proxies:
+- name: UN-节点1-hysteria
+  type: hysteria
+  server: 38.6.222.131
+  port: 11008
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+- name: UN-节点2-hysteria
+  type: hysteria
+  server: 38.6.222.132
+  port: 11008
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+- name: UN-节点3-hysteria
+  type: hysteria
+  server: 204.202.24.20
+  port: 35678
+  auth-str: dongtaiwang.com
+  up: 100 Mbps
+  down: 100 Mbps
+  sni: www.bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  protocol: udp
+- name: UN-节点4-hysteria
+  type: hysteria
+  server: 62.210.70.191
+  port: 24667
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+- name: UN-节点5-hysteria2
+  type: hysteria2
+  server: 2001:bc8:32d7:17b::10
+  port: 22000
+  password: dongtaiwang.com
+  sni: www.microsoft.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  udp: true
+- name: UN-节点6-hysteria2
+  type: hysteria2
+  server: 2001:bc8:32d7:17b::11
+  port: 22000
+  password: dongtaiwang.com
+  sni: www.microsoft.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  udp: true
+- name: UN-节点7-hysteria2
+  type: hysteria2
+  server: 2001:bc8:32d7:17b::13
+  port: 22000
+  password: dongtaiwang.com
+  sni: www.microsoft.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  udp: true
+- name: UN-节点8-hysteria2
+  type: hysteria2
+  server: 2001:bc8:32d7:17b::15
+  port: 22000
+  password: dongtaiwang.com
+  sni: www.microsoft.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  udp: true
+- name: UN-节点9-hysteria2
+  type: hysteria2
+  server: 2001:bc8:32d7:17b::16
+  port: 22000
+  password: dongtaiwang.com
+  sni: www.microsoft.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  udp: true
+- name: UN-节点10-hy1
+  type: hysteria
+  server: 137.175.82.41
+  port: 20022
+  auth-str: dongtaiwang.com
+  up: 11 Mbps
+  down: 55 Mbps
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+- name: UN-节点11-hy1
+  type: hysteria
+  server: 137.175.82.44
+  port: 443
+  auth-str: dongtaiwang.com
+  up: 11 Mbps
+  down: 55 Mbps
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+- name: UN-节点12-hy1
+  type: hysteria
+  server: 5.83.129.90
+  port: 54177
+  auth-str: dongtaiwang.com
+  up: 11 Mbps
+  down: 55 Mbps
+  sni: apple.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+- name: UN-节点13-hy2
+  type: hysteria2
+  server: '[2001:bc8:32d7:17b::4]'
+  port: 22000
+  password: dongtaiwang.com
+  sni: www.microsoft.com
+  skip-cert-verify: true
+- name: UN-节点14-hy2
+  type: hysteria2
+  server: '[2001:bc8:32d7:17b::6]'
+  port: 22000
+  password: dongtaiwang.com
+  sni: www.microsoft.com
+  skip-cert-verify: true
+- name: UN-节点15-hy2
+  type: hysteria2
+  server: '[2001:bc8:32d7:17b::7]'
+  port: 22000
+  password: dongtaiwang.com
+  sni: www.microsoft.com
+  skip-cert-verify: true
+- name: UN-节点16-hy2
+  type: hysteria2
+  server: '[2001:bc8:32d7:17b::8]'
+  port: 22000
+  password: dongtaiwang.com
+  sni: www.microsoft.com
+  skip-cert-verify: true
+proxy-groups:
+- name: 🚀 节点选择
+  type: select
+  proxies:
+  - ♻️ 自动选择
+  - DIRECT
+  - UN-节点1-hysteria
+  - UN-节点2-hysteria
+  - UN-节点3-hysteria
+  - UN-节点4-hysteria
+  - UN-节点5-hysteria2
+  - UN-节点6-hysteria2
+  - UN-节点7-hysteria2
+  - UN-节点8-hysteria2
+  - UN-节点9-hysteria2
+  - UN-节点10-hy1
+  - UN-节点11-hy1
+  - UN-节点12-hy1
+  - UN-节点13-hy2
+  - UN-节点14-hy2
+  - UN-节点15-hy2
+  - UN-节点16-hy2
+- name: ♻️ 自动选择
+  type: url-test
+  url: https://gstatic.com
+  interval: 300
+  proxies:
+  - UN-节点1-hysteria
+  - UN-节点2-hysteria
+  - UN-节点3-hysteria
+  - UN-节点4-hysteria
+  - UN-节点5-hysteria2
+  - UN-节点6-hysteria2
+  - UN-节点7-hysteria2
+  - UN-节点8-hysteria2
+  - UN-节点9-hysteria2
+  - UN-节点10-hy1
+  - UN-节点11-hy1
+  - UN-节点12-hy1
+  - UN-节点13-hy2
+  - UN-节点14-hy2
+  - UN-节点15-hy2
+  - UN-节点16-hy2
+rules:
+- MATCH,🚀 节点选择
