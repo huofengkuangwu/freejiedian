@@ -55,23 +55,35 @@ def get_country_code(host):
   if target_ip in ip_country_cache:
     return ip_country_cache[target_ip]
 
-  # 调用 ip-api.com 查询国家代码
-  country = "UN"  # 查询失败时的默认标识
+  country = "UN"
+
+  # 1. 主接口：ip-api.com (注意保留 /json/ 路径)
   try:
     resp = requests.get(
         f"http://ip-api.com{target_ip}?fields=status,countryCode",
-        timeout=5,
+        timeout=8,
     )
     data = resp.json()
     if data.get("status") == "success" and data.get("countryCode"):
       country = data["countryCode"]
-    time.sleep(1.5)  # 免费接口限流保护 (45次/分钟)
+    time.sleep(1.5)
   except Exception as e:
-    print(f"查询 IP 归属地失败 ({target_ip}): {e}")
+    print(f"主接口查询失败 ({target_ip}): {e}")
+
+  # 2. 备用接口：ipinfo.io (如果主接口失败则自动切换)
+  if country == "UN":
+    try:
+      resp = requests.get(f"https://ipinfo.io{target_ip}/json", timeout=8)
+      data = resp.json()
+      if data.get("country"):
+        country = data["country"]
+    except Exception as e:
+      print(f"备用接口查询失败 ({target_ip}): {e}")
 
   ip_country_cache[clean_host] = country
   ip_country_cache[target_ip] = country
   return country
+
 
 
 def fetch_content(url):
