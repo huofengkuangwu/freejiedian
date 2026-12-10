@@ -2,8 +2,8 @@ name: Auto Merge Subscription
 
 on:
   schedule:
-    # 每 6 小时自动运行一次 (UTC 时间)
-    - cron: '0 */6 * * *'
+ # 每周一 UTC 00:00 (北京时间周一 08:00) 执行一次
+    - cron: '0 0 * * 1'
   workflow_dispatch: # 允许在网页端手动点击运行
 
 permissions:
