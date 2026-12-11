@@ -1,0 +1,7 @@
+hysteria://38.6.222.131:11008?auth=dongtaiwang.com&peer=bing.com&insecure=1&upmbps=11&downmbps=55&alpn=h3#US-%E8%8A%82%E7%82%B91-hysteria
+hysteria://38.6.222.132:11008?auth=dongtaiwang.com&peer=bing.com&insecure=1&upmbps=11&downmbps=55&alpn=h3#US-%E8%8A%82%E7%82%B92-hysteria
+hysteria://204.202.24.20:35678?auth=dongtaiwang.com&peer=www.bing.com&insecure=1&upmbps=100&downmbps=100&alpn=h3#US-%E8%8A%82%E7%82%B93-hysteria
+hysteria://62.210.70.191:24667?auth=dongtaiwang.com&peer=bing.com&insecure=1&upmbps=11&downmbps=55&alpn=h3#FR-%E8%8A%82%E7%82%B94-hysteria
+hysteria2://dongtaiwang.com@[2001:bc8:32d7:17b::17]:22000?sni=www.microsoft.com&insecure=1#FR-%E8%8A%82%E7%82%B95-hysteria2
+hysteria://137.175.82.41:20022?auth=dongtaiwang.com&peer=bing.com&insecure=1&upmbps=11&downmbps=55&alpn=h3#US-%E8%8A%82%E7%82%B96-hy1
+hysteria2://dongtaiwang.com@[2001:bc8:32d7:17b::9]:22000?sni=www.microsoft.com&insecure=1#FR-%E8%8A%82%E7%82%B97-hy2
