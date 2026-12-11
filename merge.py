@@ -472,7 +472,7 @@ for url in HYSTERIA2_JSON_URLS:
 
 
 def generate_singbox_config(nodes):
-    """生成符合最新版 sing-box (1.11 / 1.12+) 规范的完整配置文件"""
+    """生成符合最新 sing-box (1.14+ / 1.16+) 规范的完整配置文件（使用 http_clients 替代已弃用的 download_detour）"""
     node_tags = [n["tag"] for n in nodes]
     if not node_tags:
         node_tags = ["direct"]
@@ -518,6 +518,12 @@ def generate_singbox_config(nodes):
             *nodes,
             {"type": "direct", "tag": "direct"},
         ],
+        "http_clients": [
+            {
+                "tag": "rule_set_http",
+                "detour": "🚀 节点选择",
+            }
+        ],
         "route": {
             "rules": [
                 {"action": "sniff"},
@@ -532,26 +538,27 @@ def generate_singbox_config(nodes):
                     "type": "remote",
                     "format": "binary",
                     "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-category-ads-all.srs",
-                    "download_detour": "🚀 节点选择",
+                    "http_client": "rule_set_http",
                 },
                 {
                     "tag": "geosite-cn",
                     "type": "remote",
                     "format": "binary",
                     "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-cn.srs",
-                    "download_detour": "🚀 节点选择",
+                    "http_client": "rule_set_http",
                 },
                 {
                     "tag": "geoip-cn",
                     "type": "remote",
                     "format": "binary",
                     "url": "https://raw.githubusercontent.com/SagerNet/sing-geoip/rule-set/geoip-cn.srs",
-                    "download_detour": "🚀 节点选择",
+                    "http_client": "rule_set_http",
                 },
             ],
             "final": "🚀 节点选择",
             "auto_detect_interface": True,
             "default_domain_resolver": "local_dns",
+            "default_http_client": "rule_set_http",
         },
         "experimental": {
             "cache_file": {"enabled": True, "store_fakeip": False}
