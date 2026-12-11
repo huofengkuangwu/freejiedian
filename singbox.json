@@ -192,6 +192,12 @@
       "tag": "direct"
     }
   ],
+  "http_clients": [
+    {
+      "tag": "rule_set_http",
+      "detour": "🚀 节点选择"
+    }
+  ],
   "route": {
     "rules": [
       {
@@ -223,26 +229,27 @@
         "type": "remote",
         "format": "binary",
         "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-category-ads-all.srs",
-        "download_detour": "🚀 节点选择"
+        "http_client": "rule_set_http"
       },
       {
         "tag": "geosite-cn",
         "type": "remote",
         "format": "binary",
         "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-cn.srs",
-        "download_detour": "🚀 节点选择"
+        "http_client": "rule_set_http"
       },
       {
         "tag": "geoip-cn",
         "type": "remote",
         "format": "binary",
         "url": "https://raw.githubusercontent.com/SagerNet/sing-geoip/rule-set/geoip-cn.srs",
-        "download_detour": "🚀 节点选择"
+        "http_client": "rule_set_http"
       }
     ],
     "final": "🚀 节点选择",
     "auto_detect_interface": true,
-    "default_domain_resolver": "local_dns"
+    "default_domain_resolver": "local_dns",
+    "default_http_client": "rule_set_http"
   },
   "experimental": {
     "cache_file": {
