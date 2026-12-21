@@ -36,5 +36,5 @@ jobs:
           git config --local user.name "github-actions[bot]"
           git add sub.txt nodes_plain.txt singbox.json
           git diff --staged --quiet || (git commit -m "chore: update subscription" && git push)
-commit -m "chore: update sub.yaml"
+          commit -m "chore: update sub.yaml"
           git push
