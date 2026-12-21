@@ -222,7 +222,7 @@ def main():
     with open("sub.txt", "w", encoding="utf-8") as f:
         f.write(sub_b64)
     with open("nodes_plain.txt", "w", encoding="utf-8") as f:
-    f.write("\n".join(uri_list))
+        f.write("\n".join(uri_list))
 
 
     print(f"Done! Generated {len(tags)} nodes.")
