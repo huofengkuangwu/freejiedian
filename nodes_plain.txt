@@ -1,0 +1,13 @@
+hysteria://38.6.222.131:11008?protocol=udp&auth=dongtaiwang.com&peer=bing.com&insecure=1&upmbps=11&downmbps=55&alpn=h3#Node-01-hysteria
+hysteria://38.6.222.132:11008?protocol=udp&auth=dongtaiwang.com&peer=bing.com&insecure=1&upmbps=11&downmbps=55&alpn=h3#Node-02-hysteria
+hysteria://204.202.24.21:35678?protocol=udp&auth=dongtaiwang.com&peer=www.bing.com&insecure=1&upmbps=20&downmbps=20&alpn=h3#Node-03-hysteria
+hysteria://204.202.24.22:35678?protocol=udp&auth=dongtaiwang.com&peer=www.bing.com&insecure=1&upmbps=20&downmbps=20&alpn=h3#Node-04-hysteria
+hysteria://62.210.70.191:33221?protocol=udp&auth=dongtaiwang.com&peer=bing.com&insecure=1&upmbps=11&downmbps=55&alpn=h3#Node-05-hysteria
+hysteria://137.175.82.41:45678?protocol=udp&auth=dongtaiwang.com&peer=bing.com&insecure=1&upmbps=11&downmbps=55&alpn=h3#Node-06-hysteria
+hysteria://137.175.82.42:25671?protocol=udp&auth=dongtaiwang.com&peer=bing.com&insecure=1&upmbps=11&downmbps=55&alpn=h3#Node-07-hysteria
+hysteria://137.175.82.43:25672?protocol=udp&auth=dongtaiwang.com&peer=bing.com&insecure=1&upmbps=11&downmbps=55&alpn=h3#Node-08-hysteria
+hysteria://137.175.82.44:25673?protocol=udp&auth=dongtaiwang.com&peer=bing.com&insecure=1&upmbps=11&downmbps=55&alpn=h3#Node-09-hysteria
+hysteria2://dongtaiwang.com@[2001:bc8:32d7:17b::4]:22000?sni=www.microsoft.com&insecure=1#Node-10-hysteria2
+hysteria2://dongtaiwang.com@[2001:bc8:32d7:17b::6]:22000?sni=www.microsoft.com&insecure=1#Node-11-hysteria2
+hysteria2://dongtaiwang.com@[2001:bc8:32d7:17b::7]:22000?sni=www.microsoft.com&insecure=1#Node-12-hysteria2
+hysteria2://dongtaiwang.com@[2001:bc8:32d7:17b::8]:22000?sni=www.microsoft.com&insecure=1#Node-13-hysteria2
