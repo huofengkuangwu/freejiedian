@@ -34,7 +34,7 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@https://github.com"
           git config --local user.name "github-actions[bot]"
-          git add sub.txt nodes_plain.txt singbox.json
+          git add meow.yaml singbox.json sub.txt nodes_plain.txt
           git diff --staged --quiet || (git commit -m "chore: update subscription" && git push)
           commit -m "chore: update sub.yaml"
           git push
