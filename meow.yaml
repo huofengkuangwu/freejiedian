@@ -1,0 +1,79 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+external-controller: 127.0.0.1:9090
+dns:
+  enable: true
+  listen: 127.0.0.1:1053
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.0/16
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  fallback:
+  - 1.1.1.1
+  - 8.8.8.8
+proxies:
+- name: Node-10-hysteria2
+  type: hysteria2
+  server: 2001:bc8:32d7:17b::4
+  port: 22000
+  password: dongtaiwang.com
+  skip-cert-verify: true
+  udp: true
+  sni: www.microsoft.com
+- name: Node-11-hysteria2
+  type: hysteria2
+  server: 2001:bc8:32d7:17b::6
+  port: 22000
+  password: dongtaiwang.com
+  skip-cert-verify: true
+  udp: true
+  sni: www.microsoft.com
+- name: Node-12-hysteria2
+  type: hysteria2
+  server: 2001:bc8:32d7:17b::7
+  port: 22000
+  password: dongtaiwang.com
+  skip-cert-verify: true
+  udp: true
+  sni: www.microsoft.com
+- name: Node-13-hysteria2
+  type: hysteria2
+  server: 2001:bc8:32d7:17b::8
+  port: 22000
+  password: dongtaiwang.com
+  skip-cert-verify: true
+  udp: true
+  sni: www.microsoft.com
+proxy-groups:
+- name: 🚀 节点选择
+  type: select
+  proxies:
+  - ⚡ 自动选择
+  - DIRECT
+  - Node-10-hysteria2
+  - Node-11-hysteria2
+  - Node-12-hysteria2
+  - Node-13-hysteria2
+- name: ⚡ 自动选择
+  type: url-test
+  proxies:
+  - Node-10-hysteria2
+  - Node-11-hysteria2
+  - Node-12-hysteria2
+  - Node-13-hysteria2
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+rules:
+- IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+- IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+- GEOIP,CN,DIRECT
+- MATCH,🚀 节点选择

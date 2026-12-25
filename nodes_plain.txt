@@ -11,3 +11,5 @@ hysteria2://dongtaiwang.com@[2001:bc8:32d7:17b::4]:22000?sni=www.microsoft.com&i
 hysteria2://dongtaiwang.com@[2001:bc8:32d7:17b::6]:22000?sni=www.microsoft.com&insecure=1#Node-11-hysteria2
 hysteria2://dongtaiwang.com@[2001:bc8:32d7:17b::7]:22000?sni=www.microsoft.com&insecure=1#Node-12-hysteria2
 hysteria2://dongtaiwang.com@[2001:bc8:32d7:17b::8]:22000?sni=www.microsoft.com&insecure=1#Node-13-hysteria2
+hysteria://38.174.184.194:20022?protocol=udp&auth=dongtaiwang.com&peer=bing.com&insecure=1&upmbps=20&downmbps=20&alpn=h3#Node-14-hysteria
+hysteria://38.174.184.195:25674?protocol=udp&auth=dongtaiwang.com&peer=bing.com&insecure=1&upmbps=20&downmbps=20&alpn=h3#Node-15-hysteria

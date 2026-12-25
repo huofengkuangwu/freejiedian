@@ -22,8 +22,8 @@
         "Node-11-hysteria2",
         "Node-12-hysteria2",
         "Node-13-hysteria2",
-        "Node-14-raw_singbox",
-        "Node-15-raw_singbox"
+        "Node-14-hysteria",
+        "Node-15-hysteria"
       ]
     },
     {
@@ -43,8 +43,8 @@
         "Node-11-hysteria2",
         "Node-12-hysteria2",
         "Node-13-hysteria2",
-        "Node-14-raw_singbox",
-        "Node-15-raw_singbox"
+        "Node-14-hysteria",
+        "Node-15-hysteria"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "3m"
@@ -252,7 +252,7 @@
     },
     {
       "type": "hysteria",
-      "tag": "Node-14-raw_singbox",
+      "tag": "Node-14-hysteria",
       "server": "38.174.184.194",
       "server_port": 20022,
       "up_mbps": 20,
@@ -269,7 +269,7 @@
     },
     {
       "type": "hysteria",
-      "tag": "Node-15-raw_singbox",
+      "tag": "Node-15-hysteria",
       "server": "38.174.184.195",
       "server_port": 25674,
       "up_mbps": 20,
