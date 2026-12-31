@@ -173,15 +173,6 @@ proxies:
   udp: true
   port: 55334
   name: Node-14-mieru
-- type: naive
-  server: fan.193919.xyz
-  port: 33556
-  username: dongtaiwang.com
-  password: dongtaiwang.com
-  sni: fan.193919.xyz
-  quic: false
-  skip-cert-verify: false
-  name: Node-15-naive
 - type: shadowquic
   server: 198.247.0.165
   port: 25443
@@ -193,7 +184,7 @@ proxies:
   congestion-controller: bbr
   udp-over-stream: false
   zero-rtt: true
-  name: Node-16-shadowquic
+  name: Node-15-shadowquic
 - type: shadowquic
   server: 142.249.37.83
   port: 52889
@@ -205,7 +196,7 @@ proxies:
   congestion-controller: bbr
   udp-over-stream: false
   zero-rtt: true
-  name: Node-17-shadowquic
+  name: Node-16-shadowquic
 - type: hysteria
   server: 38.174.184.194
   port: 20022
@@ -219,7 +210,7 @@ proxies:
   up: 20
   down: 20
   protocol: udp
-  name: Node-18-hysteria
+  name: Node-17-hysteria
 - type: hysteria
   server: 38.174.184.195
   port: 25674
@@ -233,71 +224,7 @@ proxies:
   up: 20
   down: 20
   protocol: udp
-  name: Node-19-hysteria
-- type: vless
-  udp: true
-  network: xhttp
-  tls: true
-  servername: www.yahoo.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: tQeEamJmYVUUfjRLX7ETvMnPj4DrHzRhR5TI684oYgg
-    short-id: 21569dd6
-  xhttp-opts:
-    path: /OCrp5Ajs
-    mode: auto
-  server: 2001:bc8:32d7:302::14
-  port: 37783
-  uuid: a289c660-1b12-432b-a06c-c2ae469272b0
-  name: Node-20-vless
-- type: vless
-  udp: true
-  network: xhttp
-  tls: true
-  servername: www.yahoo.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: tQeEamJmYVUUfjRLX7ETvMnPj4DrHzRhR5TI684oYgg
-    short-id: 21569dd6
-  xhttp-opts:
-    path: /OCrp5Ajs
-    mode: auto
-  server: 2001:bc8:32d7:302::15
-  port: 37783
-  uuid: a289c660-1b12-432b-a06c-c2ae469272b0
-  name: Node-21-vless
-- type: vless
-  udp: true
-  network: xhttp
-  tls: true
-  servername: www.yahoo.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: tQeEamJmYVUUfjRLX7ETvMnPj4DrHzRhR5TI684oYgg
-    short-id: 21569dd6
-  xhttp-opts:
-    path: /OCrp5Ajs
-    mode: auto
-  server: 2001:bc8:32d7:302::16
-  port: 37783
-  uuid: a289c660-1b12-432b-a06c-c2ae469272b0
-  name: Node-22-vless
-- type: vless
-  udp: true
-  network: xhttp
-  tls: true
-  servername: www.yahoo.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: tQeEamJmYVUUfjRLX7ETvMnPj4DrHzRhR5TI684oYgg
-    short-id: 21569dd6
-  xhttp-opts:
-    path: /OCrp5Ajs
-    mode: auto
-  server: 2001:bc8:32d7:302::17
-  port: 37783
-  uuid: a289c660-1b12-432b-a06c-c2ae469272b0
-  name: Node-23-vless
+  name: Node-18-hysteria
 proxy-groups:
 - name: 🚀 节点选择
   type: select
@@ -319,15 +246,10 @@ proxy-groups:
   - Node-12-hysteria2
   - Node-13-hysteria2
   - Node-14-mieru
-  - Node-15-naive
+  - Node-15-shadowquic
   - Node-16-shadowquic
-  - Node-17-shadowquic
+  - Node-17-hysteria
   - Node-18-hysteria
-  - Node-19-hysteria
-  - Node-20-vless
-  - Node-21-vless
-  - Node-22-vless
-  - Node-23-vless
 - name: ⚡ 自动选择
   type: url-test
   proxies:
@@ -345,15 +267,10 @@ proxy-groups:
   - Node-12-hysteria2
   - Node-13-hysteria2
   - Node-14-mieru
-  - Node-15-naive
+  - Node-15-shadowquic
   - Node-16-shadowquic
-  - Node-17-shadowquic
+  - Node-17-hysteria
   - Node-18-hysteria
-  - Node-19-hysteria
-  - Node-20-vless
-  - Node-21-vless
-  - Node-22-vless
-  - Node-23-vless
   url: http://www.gstatic.com/generate_204
   interval: 300
 - name: 🎮 UDP优选
@@ -372,10 +289,10 @@ proxy-groups:
   - Node-11-hysteria2
   - Node-12-hysteria2
   - Node-13-hysteria2
+  - Node-15-shadowquic
   - Node-16-shadowquic
-  - Node-17-shadowquic
+  - Node-17-hysteria
   - Node-18-hysteria
-  - Node-19-hysteria
   url: http://www.gstatic.com/generate_204
   interval: 300
 rules:
