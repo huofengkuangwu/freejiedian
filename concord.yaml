@@ -1,0 +1,387 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+external-controller: 127.0.0.1:9090
+dns:
+  enable: true
+  listen: 127.0.0.1:1053
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.0/16
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  fallback:
+  - 1.1.1.1
+  - 8.8.8.8
+proxies:
+- name: Node-01-hysteria
+  type: hysteria
+  server: 38.6.222.131
+  port: 11008
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+- name: Node-02-hysteria
+  type: hysteria
+  server: 38.6.222.132
+  port: 11008
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+- name: Node-03-hysteria
+  type: hysteria
+  server: 204.202.24.21
+  port: 35678
+  auth-str: dongtaiwang.com
+  up: 20 Mbps
+  down: 20 Mbps
+  sni: www.bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  protocol: udp
+- name: Node-04-hysteria
+  type: hysteria
+  server: 204.202.24.22
+  port: 35678
+  auth-str: dongtaiwang.com
+  up: 20 Mbps
+  down: 20 Mbps
+  sni: www.bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  protocol: udp
+- name: Node-05-hysteria
+  type: hysteria
+  server: 62.210.70.191
+  port: 33221
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  protocol: udp
+  up: 11 Mbps
+  down: 55 Mbps
+- type: hysteria
+  server: 137.175.82.41
+  port: 45678
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  up: 11
+  down: 55
+  skip-cert-verify: true
+  alpn:
+  - h3
+  protocol: udp
+  udp: true
+  name: Node-06-hysteria
+- type: hysteria
+  server: 137.175.82.42
+  port: 25671
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  up: 11
+  down: 55
+  skip-cert-verify: true
+  alpn:
+  - h3
+  protocol: udp
+  udp: true
+  name: Node-07-hysteria
+- type: hysteria
+  server: 137.175.82.43
+  port: 25672
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  up: 11
+  down: 55
+  skip-cert-verify: true
+  alpn:
+  - h3
+  protocol: udp
+  udp: true
+  name: Node-08-hysteria
+- type: hysteria
+  server: 137.175.82.44
+  port: 25673
+  auth-str: dongtaiwang.com
+  sni: bing.com
+  up: 11
+  down: 55
+  skip-cert-verify: true
+  alpn:
+  - h3
+  protocol: udp
+  udp: true
+  name: Node-09-hysteria
+- type: hysteria2
+  server: 2001:bc8:32d7:17b::4
+  port: 22000
+  password: dongtaiwang.com
+  sni: www.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  name: Node-10-hysteria2
+- type: hysteria2
+  server: 2001:bc8:32d7:17b::6
+  port: 22000
+  password: dongtaiwang.com
+  sni: www.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  name: Node-11-hysteria2
+- type: hysteria2
+  server: 2001:bc8:32d7:17b::7
+  port: 22000
+  password: dongtaiwang.com
+  sni: www.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  name: Node-12-hysteria2
+- type: hysteria2
+  server: 2001:bc8:32d7:17b::8
+  port: 22000
+  password: dongtaiwang.com
+  sni: www.microsoft.com
+  skip-cert-verify: true
+  udp: true
+  name: Node-13-hysteria2
+- type: mieru
+  server: 198.200.57.141
+  transport: TCP
+  username: alvin9999.com
+  password: alvin9999.com
+  multiplexing: MULTIPLEXING_LOW
+  handshake-mode: HANDSHAKE_STANDARD
+  udp: true
+  port: 55334
+  name: Node-14-mieru
+- type: naive
+  server: fan.193919.xyz
+  port: 33556
+  username: dongtaiwang.com
+  password: dongtaiwang.com
+  sni: fan.193919.xyz
+  quic: false
+  skip-cert-verify: false
+  name: Node-15-naive
+- type: shadowquic
+  server: 198.247.0.165
+  port: 25443
+  username: dongtaiwang.com
+  password: dongtaiwang.com
+  sni: www.yahoo.com
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-over-stream: false
+  zero-rtt: true
+  name: Node-16-shadowquic
+- type: shadowquic
+  server: 142.249.37.83
+  port: 52889
+  username: dongtaiwang.com
+  password: dongtaiwang.com
+  sni: www.yahoo.com
+  alpn:
+  - h3
+  congestion-controller: bbr
+  udp-over-stream: false
+  zero-rtt: true
+  name: Node-17-shadowquic
+- type: hysteria
+  server: 38.174.184.194
+  port: 20022
+  udp: true
+  tls: true
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  up: 20
+  down: 20
+  protocol: udp
+  name: Node-18-hysteria
+- type: hysteria
+  server: 38.174.184.195
+  port: 25674
+  udp: true
+  tls: true
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  up: 20
+  down: 20
+  protocol: udp
+  name: Node-19-hysteria
+- type: vless
+  udp: true
+  network: xhttp
+  tls: true
+  servername: www.yahoo.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: tQeEamJmYVUUfjRLX7ETvMnPj4DrHzRhR5TI684oYgg
+    short-id: 21569dd6
+  xhttp-opts:
+    path: /OCrp5Ajs
+    mode: auto
+  server: 2001:bc8:32d7:302::14
+  port: 37783
+  uuid: a289c660-1b12-432b-a06c-c2ae469272b0
+  name: Node-20-vless
+- type: vless
+  udp: true
+  network: xhttp
+  tls: true
+  servername: www.yahoo.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: tQeEamJmYVUUfjRLX7ETvMnPj4DrHzRhR5TI684oYgg
+    short-id: 21569dd6
+  xhttp-opts:
+    path: /OCrp5Ajs
+    mode: auto
+  server: 2001:bc8:32d7:302::15
+  port: 37783
+  uuid: a289c660-1b12-432b-a06c-c2ae469272b0
+  name: Node-21-vless
+- type: vless
+  udp: true
+  network: xhttp
+  tls: true
+  servername: www.yahoo.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: tQeEamJmYVUUfjRLX7ETvMnPj4DrHzRhR5TI684oYgg
+    short-id: 21569dd6
+  xhttp-opts:
+    path: /OCrp5Ajs
+    mode: auto
+  server: 2001:bc8:32d7:302::16
+  port: 37783
+  uuid: a289c660-1b12-432b-a06c-c2ae469272b0
+  name: Node-22-vless
+- type: vless
+  udp: true
+  network: xhttp
+  tls: true
+  servername: www.yahoo.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: tQeEamJmYVUUfjRLX7ETvMnPj4DrHzRhR5TI684oYgg
+    short-id: 21569dd6
+  xhttp-opts:
+    path: /OCrp5Ajs
+    mode: auto
+  server: 2001:bc8:32d7:302::17
+  port: 37783
+  uuid: a289c660-1b12-432b-a06c-c2ae469272b0
+  name: Node-23-vless
+proxy-groups:
+- name: 🚀 节点选择
+  type: select
+  proxies:
+  - ⚡ 自动选择
+  - 🎮 UDP优选
+  - DIRECT
+  - Node-01-hysteria
+  - Node-02-hysteria
+  - Node-03-hysteria
+  - Node-04-hysteria
+  - Node-05-hysteria
+  - Node-06-hysteria
+  - Node-07-hysteria
+  - Node-08-hysteria
+  - Node-09-hysteria
+  - Node-10-hysteria2
+  - Node-11-hysteria2
+  - Node-12-hysteria2
+  - Node-13-hysteria2
+  - Node-14-mieru
+  - Node-15-naive
+  - Node-16-shadowquic
+  - Node-17-shadowquic
+  - Node-18-hysteria
+  - Node-19-hysteria
+  - Node-20-vless
+  - Node-21-vless
+  - Node-22-vless
+  - Node-23-vless
+- name: ⚡ 自动选择
+  type: url-test
+  proxies:
+  - Node-01-hysteria
+  - Node-02-hysteria
+  - Node-03-hysteria
+  - Node-04-hysteria
+  - Node-05-hysteria
+  - Node-06-hysteria
+  - Node-07-hysteria
+  - Node-08-hysteria
+  - Node-09-hysteria
+  - Node-10-hysteria2
+  - Node-11-hysteria2
+  - Node-12-hysteria2
+  - Node-13-hysteria2
+  - Node-14-mieru
+  - Node-15-naive
+  - Node-16-shadowquic
+  - Node-17-shadowquic
+  - Node-18-hysteria
+  - Node-19-hysteria
+  - Node-20-vless
+  - Node-21-vless
+  - Node-22-vless
+  - Node-23-vless
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+- name: 🎮 UDP优选
+  type: url-test
+  proxies:
+  - Node-01-hysteria
+  - Node-02-hysteria
+  - Node-03-hysteria
+  - Node-04-hysteria
+  - Node-05-hysteria
+  - Node-06-hysteria
+  - Node-07-hysteria
+  - Node-08-hysteria
+  - Node-09-hysteria
+  - Node-10-hysteria2
+  - Node-11-hysteria2
+  - Node-12-hysteria2
+  - Node-13-hysteria2
+  - Node-16-shadowquic
+  - Node-17-shadowquic
+  - Node-18-hysteria
+  - Node-19-hysteria
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+rules:
+- IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+- IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+- GEOIP,CN,DIRECT
+- MATCH,🚀 节点选择

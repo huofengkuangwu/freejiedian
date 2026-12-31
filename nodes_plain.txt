@@ -11,5 +11,10 @@ hysteria2://dongtaiwang.com@[2001:bc8:32d7:17b::4]:22000?sni=www.microsoft.com&i
 hysteria2://dongtaiwang.com@[2001:bc8:32d7:17b::6]:22000?sni=www.microsoft.com&insecure=1#Node-11-hysteria2
 hysteria2://dongtaiwang.com@[2001:bc8:32d7:17b::7]:22000?sni=www.microsoft.com&insecure=1#Node-12-hysteria2
 hysteria2://dongtaiwang.com@[2001:bc8:32d7:17b::8]:22000?sni=www.microsoft.com&insecure=1#Node-13-hysteria2
-hysteria://38.174.184.194:20022?protocol=udp&auth=dongtaiwang.com&peer=bing.com&insecure=1&upmbps=20&downmbps=20&alpn=h3#Node-14-hysteria
-hysteria://38.174.184.195:25674?protocol=udp&auth=dongtaiwang.com&peer=bing.com&insecure=1&upmbps=20&downmbps=20&alpn=h3#Node-15-hysteria
+naive+https://dongtaiwang.com:dongtaiwang.com@fan.193919.xyz:33556?sni=fan.193919.xyz&padding=1#Node-15-naive
+hysteria://38.174.184.194:20022?protocol=udp&auth=dongtaiwang.com&peer=bing.com&insecure=1&upmbps=20&downmbps=20&alpn=h3#Node-18-hysteria
+hysteria://38.174.184.195:25674?protocol=udp&auth=dongtaiwang.com&peer=bing.com&insecure=1&upmbps=20&downmbps=20&alpn=h3#Node-19-hysteria
+vless://a289c660-1b12-432b-a06c-c2ae469272b0@[2001:bc8:32d7:302::14]:37783?type=xhttp&encryption=none&security=reality&pbk=tQeEamJmYVUUfjRLX7ETvMnPj4DrHzRhR5TI684oYgg&sid=21569dd6&sni=www.yahoo.com&fp=chrome&path=%2FOCrp5Ajs&mode=auto#Node-20-vless
+vless://a289c660-1b12-432b-a06c-c2ae469272b0@[2001:bc8:32d7:302::15]:37783?type=xhttp&encryption=none&security=reality&pbk=tQeEamJmYVUUfjRLX7ETvMnPj4DrHzRhR5TI684oYgg&sid=21569dd6&sni=www.yahoo.com&fp=chrome&path=%2FOCrp5Ajs&mode=auto#Node-21-vless
+vless://a289c660-1b12-432b-a06c-c2ae469272b0@[2001:bc8:32d7:302::16]:37783?type=xhttp&encryption=none&security=reality&pbk=tQeEamJmYVUUfjRLX7ETvMnPj4DrHzRhR5TI684oYgg&sid=21569dd6&sni=www.yahoo.com&fp=chrome&path=%2FOCrp5Ajs&mode=auto#Node-22-vless
+vless://a289c660-1b12-432b-a06c-c2ae469272b0@[2001:bc8:32d7:302::17]:37783?type=xhttp&encryption=none&security=reality&pbk=tQeEamJmYVUUfjRLX7ETvMnPj4DrHzRhR5TI684oYgg&sid=21569dd6&sni=www.yahoo.com&fp=chrome&path=%2FOCrp5Ajs&mode=auto#Node-23-vless
