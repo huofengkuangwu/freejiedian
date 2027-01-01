@@ -163,7 +163,7 @@ proxies:
   skip-cert-verify: true
   udp: true
   name: Node-13-hysteria2
-- type: hysteria2
+- type: mieru
   server: 198.200.57.141
   transport: TCP
   username: alvin9999.com
@@ -173,7 +173,7 @@ proxies:
   udp: true
   port: 55334
   name: Node-14-mieru
-- type: mieru
+- type: shadowquic
   server: 198.247.0.165
   port: 25443
   username: dongtaiwang.com
