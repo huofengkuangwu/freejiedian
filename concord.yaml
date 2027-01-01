@@ -2,11 +2,14 @@ mixed-port: 7890
 allow-lan: false
 mode: rule
 log-level: info
-ipv6: false
-external-controller: 127.0.0.1:9090
+ipv6: true
+unified-delay: true
+tcp-concurrent: true
+external-controller: "127.0.0.1:9090"
 dns:
   enable: true
-  listen: 127.0.0.1:1053
+  ipv6: true
+  listen: "127.0.0.1:1053"
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.0/16
   default-nameserver:
@@ -19,7 +22,7 @@ dns:
   - 1.1.1.1
   - 8.8.8.8
 proxies:
-- name: Node-01-hysteria
+- name: 美国-01-hysteria
   type: hysteria
   server: 38.6.222.131
   port: 11008
@@ -31,7 +34,7 @@ proxies:
   protocol: udp
   up: 11 Mbps
   down: 55 Mbps
-- name: Node-02-hysteria
+- name: 美国-02-hysteria
   type: hysteria
   server: 38.6.222.132
   port: 11008
@@ -43,7 +46,7 @@ proxies:
   protocol: udp
   up: 11 Mbps
   down: 55 Mbps
-- name: Node-03-hysteria
+- name: 美国-03-hysteria
   type: hysteria
   server: 204.202.24.21
   port: 35678
@@ -55,7 +58,7 @@ proxies:
   alpn:
   - h3
   protocol: udp
-- name: Node-04-hysteria
+- name: 美国-04-hysteria
   type: hysteria
   server: 204.202.24.22
   port: 35678
@@ -67,7 +70,7 @@ proxies:
   alpn:
   - h3
   protocol: udp
-- name: Node-05-hysteria
+- name: 法国-05-hysteria
   type: hysteria
   server: 62.210.70.191
   port: 33221
@@ -79,7 +82,8 @@ proxies:
   protocol: udp
   up: 11 Mbps
   down: 55 Mbps
-- type: hysteria
+- name: 美国-06-hysteria
+  type: hysteria
   server: 137.175.82.41
   port: 45678
   auth-str: dongtaiwang.com
@@ -91,8 +95,8 @@ proxies:
   - h3
   protocol: udp
   udp: true
-  name: Node-06-hysteria
-- type: hysteria
+- name: 美国-07-hysteria
+  type: hysteria
   server: 137.175.82.42
   port: 25671
   auth-str: dongtaiwang.com
@@ -104,8 +108,8 @@ proxies:
   - h3
   protocol: udp
   udp: true
-  name: Node-07-hysteria
-- type: hysteria
+- name: 美国-08-hysteria
+  type: hysteria
   server: 137.175.82.43
   port: 25672
   auth-str: dongtaiwang.com
@@ -117,8 +121,8 @@ proxies:
   - h3
   protocol: udp
   udp: true
-  name: Node-08-hysteria
-- type: hysteria
+- name: 美国-09-hysteria
+  type: hysteria
   server: 137.175.82.44
   port: 25673
   auth-str: dongtaiwang.com
@@ -130,50 +134,66 @@ proxies:
   - h3
   protocol: udp
   udp: true
-  name: Node-09-hysteria
-- type: hysteria2
-  server: 2001:bc8:32d7:17b::4
+- name: 法国-10-hysteria2
+  type: hysteria2
+  server: "2001:bc8:32d7:17b::4"
   port: 22000
   password: dongtaiwang.com
   sni: www.microsoft.com
   skip-cert-verify: true
   udp: true
-  name: Node-10-hysteria2
-- type: hysteria2
-  server: 2001:bc8:32d7:17b::6
+  up: 11 mbps
+  down: 55 mbps
+  alpn:
+  - h3
+- name: 法国-11-hysteria2
+  type: hysteria2
+  server: "2001:bc8:32d7:17b::6"
   port: 22000
   password: dongtaiwang.com
   sni: www.microsoft.com
   skip-cert-verify: true
   udp: true
-  name: Node-11-hysteria2
-- type: hysteria2
-  server: 2001:bc8:32d7:17b::7
+  up: 11 mbps
+  down: 55 mbps
+  alpn:
+  - h3
+- name: 法国-12-hysteria2
+  type: hysteria2
+  server: "2001:bc8:32d7:17b::7"
   port: 22000
   password: dongtaiwang.com
   sni: www.microsoft.com
   skip-cert-verify: true
   udp: true
-  name: Node-12-hysteria2
-- type: hysteria2
-  server: 2001:bc8:32d7:17b::8
+  up: 11 mbps
+  down: 55 mbps
+  alpn:
+  - h3
+- name: 法国-13-hysteria2
+  type: hysteria2
+  server: "2001:bc8:32d7:17b::8"
   port: 22000
   password: dongtaiwang.com
   sni: www.microsoft.com
   skip-cert-verify: true
   udp: true
-  name: Node-13-hysteria2
-- type: mieru
+  up: 11 mbps
+  down: 55 mbps
+  alpn:
+  - h3
+- name: 美国-14-mieru
+  type: mieru
   server: 198.200.57.141
+  port: 55334
   transport: TCP
   username: alvin9999.com
   password: alvin9999.com
   multiplexing: MULTIPLEXING_LOW
   handshake-mode: HANDSHAKE_STANDARD
   udp: true
-  port: 55334
-  name: Node-14-mieru
-- type: shadowquic
+- name: 美国-15-shadowquic
+  type: shadowquic
   server: 198.247.0.165
   port: 25443
   username: dongtaiwang.com
@@ -184,8 +204,8 @@ proxies:
   congestion-controller: bbr
   udp-over-stream: false
   zero-rtt: true
-  name: Node-15-shadowquic
-- type: shadowquic
+- name: 美国-16-shadowquic
+  type: shadowquic
   server: 142.249.37.83
   port: 52889
   username: dongtaiwang.com
@@ -196,8 +216,8 @@ proxies:
   congestion-controller: bbr
   udp-over-stream: false
   zero-rtt: true
-  name: Node-16-shadowquic
-- type: hysteria
+- name: 美国-17-hysteria
+  type: hysteria
   server: 38.174.184.194
   port: 20022
   udp: true
@@ -210,8 +230,8 @@ proxies:
   up: 20
   down: 20
   protocol: udp
-  name: Node-17-hysteria
-- type: hysteria
+- name: 美国-18-hysteria
+  type: hysteria
   server: 38.174.184.195
   port: 25674
   udp: true
@@ -224,7 +244,6 @@ proxies:
   up: 20
   down: 20
   protocol: udp
-  name: Node-18-hysteria
 proxy-groups:
 - name: 🚀 节点选择
   type: select
@@ -232,68 +251,66 @@ proxy-groups:
   - ⚡ 自动选择
   - 🎮 UDP优选
   - DIRECT
-  - Node-01-hysteria
-  - Node-02-hysteria
-  - Node-03-hysteria
-  - Node-04-hysteria
-  - Node-05-hysteria
-  - Node-06-hysteria
-  - Node-07-hysteria
-  - Node-08-hysteria
-  - Node-09-hysteria
-  - Node-10-hysteria2
-  - Node-11-hysteria2
-  - Node-12-hysteria2
-  - Node-13-hysteria2
-  - Node-14-mieru
-  - Node-15-shadowquic
-  - Node-16-shadowquic
-  - Node-17-hysteria
-  - Node-18-hysteria
+  - 美国-01-hysteria
+  - 美国-02-hysteria
+  - 美国-03-hysteria
+  - 美国-04-hysteria
+  - 法国-05-hysteria
+  - 美国-06-hysteria
+  - 美国-07-hysteria
+  - 美国-08-hysteria
+  - 美国-09-hysteria
+  - 法国-10-hysteria2
+  - 法国-11-hysteria2
+  - 法国-12-hysteria2
+  - 法国-13-hysteria2
+  - 美国-14-mieru
+  - 美国-15-shadowquic
+  - 美国-16-shadowquic
+  - 美国-17-hysteria
+  - 美国-18-hysteria
 - name: ⚡ 自动选择
   type: url-test
   proxies:
-  - Node-01-hysteria
-  - Node-02-hysteria
-  - Node-03-hysteria
-  - Node-04-hysteria
-  - Node-05-hysteria
-  - Node-06-hysteria
-  - Node-07-hysteria
-  - Node-08-hysteria
-  - Node-09-hysteria
-  - Node-10-hysteria2
-  - Node-11-hysteria2
-  - Node-12-hysteria2
-  - Node-13-hysteria2
-  - Node-14-mieru
-  - Node-15-shadowquic
-  - Node-16-shadowquic
-  - Node-17-hysteria
-  - Node-18-hysteria
-  url: http://www.gstatic.com/generate_204
+  - 美国-01-hysteria
+  - 美国-02-hysteria
+  - 美国-03-hysteria
+  - 美国-04-hysteria
+  - 法国-05-hysteria
+  - 美国-06-hysteria
+  - 美国-07-hysteria
+  - 美国-08-hysteria
+  - 美国-09-hysteria
+  - 法国-10-hysteria2
+  - 法国-11-hysteria2
+  - 法国-12-hysteria2
+  - 法国-13-hysteria2
+  - 美国-14-mieru
+  - 美国-15-shadowquic
+  - 美国-16-shadowquic
+  - 美国-17-hysteria
+  - 美国-18-hysteria
+  url: "http://www.gstatic.com/generate_204"
   interval: 300
 - name: 🎮 UDP优选
   type: url-test
   proxies:
-  - Node-01-hysteria
-  - Node-02-hysteria
-  - Node-03-hysteria
-  - Node-04-hysteria
-  - Node-05-hysteria
-  - Node-06-hysteria
-  - Node-07-hysteria
-  - Node-08-hysteria
-  - Node-09-hysteria
-  - Node-10-hysteria2
-  - Node-11-hysteria2
-  - Node-12-hysteria2
-  - Node-13-hysteria2
-  - Node-15-shadowquic
-  - Node-16-shadowquic
-  - Node-17-hysteria
-  - Node-18-hysteria
-  url: http://www.gstatic.com/generate_204
+  - 美国-01-hysteria
+  - 美国-02-hysteria
+  - 美国-03-hysteria
+  - 美国-04-hysteria
+  - 法国-05-hysteria
+  - 美国-06-hysteria
+  - 美国-07-hysteria
+  - 美国-08-hysteria
+  - 美国-09-hysteria
+  - 法国-10-hysteria2
+  - 法国-11-hysteria2
+  - 法国-12-hysteria2
+  - 法国-13-hysteria2
+  - 美国-17-hysteria
+  - 美国-18-hysteria
+  url: "http://www.gstatic.com/generate_204"
   interval: 300
 rules:
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
